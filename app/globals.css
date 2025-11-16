@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-body antialiased;
+  background-image: radial-gradient(circle at 15% 20%, rgba(66, 163, 255, 0.18), transparent 55%), radial-gradient(circle at 85% 30%, rgba(255, 179, 71, 0.18), transparent 50%), linear-gradient(160deg, #020617 0%, #050b1e 45%, #081227 70%, #0b172f 100%);
+  background-attachment: fixed;
+}
+
+a {
+  @apply text-brand-300 hover:text-brand-200 transition-colors;
+}
+
+.glass-panel {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-xl;
+}
+
+.section-container {
+  @apply relative mx-auto w-full max-w-6xl px-6 py-16 sm:py-20 lg:py-24;
+}
+
+.section-title {
+  @apply text-3xl sm:text-4xl lg:text-5xl font-display font-semibold tracking-tight text-white;
+}
+
+.section-subtitle {
+  @apply mt-4 max-w-3xl text-base sm:text-lg text-slate-300;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #42a3ff 0%, #b7dcff 50%, #ffb347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge {
+  @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-1 text-xs font-medium uppercase tracking-[0.35em] text-slate-200;
+}
+
+.card-gradient {
+  background: radial-gradient(circle at 20% 20%, rgba(66, 163, 255, 0.2), transparent 60%), radial-gradient(circle at 80% 30%, rgba(255, 179, 71, 0.18), transparent 55%), rgba(255, 255, 255, 0.02);
+}
+
+.motion-blur {
+  filter: drop-shadow(0 0 0.75rem rgba(14, 122, 255, 0.45));
+}
+
+.grid-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.55), transparent 65%);
+  pointer-events: none;
+}
+
+.fade-edge {
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+@keyframes pulse-outline {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 122, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(14, 122, 255, 0.05);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-outline 3s ease-in-out infinite;
+}
